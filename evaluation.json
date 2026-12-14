@@ -1,0 +1,63 @@
+{
+  "label_order": [
+    "ham",
+    "spam"
+  ],
+  "confusion_matrix": [
+    [
+      1330,
+      7
+    ],
+    [
+      21,
+      151
+    ]
+  ],
+  "accuracy": 0.9814446653412856,
+  "majority_baseline_accuracy": 0.8860172299536117,
+  "macro_f1": 0.9523674242424243,
+  "by_label": {
+    "ham": {
+      "precision": 0.9844559585492227,
+      "recall": 0.9947643979057592,
+      "f1": 0.9895833333333334,
+      "support": 1337
+    },
+    "spam": {
+      "precision": 0.9556962025316456,
+      "recall": 0.877906976744186,
+      "f1": 0.9151515151515152,
+      "support": 172
+    }
+  },
+  "vocabulary_size": 5998,
+  "data": {
+    "raw_rows": 5574,
+    "raw_label_counts": {
+      "ham": 4827,
+      "spam": 747
+    },
+    "empty_removed": 20,
+    "conflicting_rows_removed": 0,
+    "duplicate_rows_removed": 524,
+    "clean_rows": 5030,
+    "clean_label_counts": {
+      "ham": 4456,
+      "spam": 574
+    }
+  },
+  "split": {
+    "seed": 42,
+    "test_size": 0.3,
+    "train_rows": 3521,
+    "test_rows": 1509,
+    "train_label_counts": {
+      "ham": 3119,
+      "spam": 402
+    },
+    "test_label_counts": {
+      "ham": 1337,
+      "spam": 172
+    }
+  }
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "source_line": 9,
+    "actual": "spam",
+    "raw_text": "WINNER!! As a valued network customer you have been selected to receivea £900 prize reward! To claim call 09061701461. Claim code KL341. Valid 12 hours only.",
+    "graph": "decision_01.png",
+    "label": "spam",
+    "clean_text": "winner valued network customer selected receivea prize reward claim claim code kl valid hours",
+    "prior_log_odds": -2.048815627988782,
+    "log_odds": 32.63533852415226,
+    "other_weight": 17.193766005627765,
+    "keywords": [
+      {
+        "word": "claim",
+        "count": 2,
+        "llr": 4.871735507096835,
+        "weight": 9.74347101419367
+      },
+      {
+        "word": "prize",
+        "count": 1,
+        "llr": 4.666941094450822,
+        "weight": 4.666941094450822
+      },
+      {
+        "word": "valid",
+        "count": 1,
+        "llr": 3.0799760378687795,
+        "weight": 3.0799760378687795
+      }
+    ],
+    "known_terms": 11
+  },
+  {
+    "source_line": 5,
+    "actual": "ham",
+    "raw_text": "Nah I don't think he goes to usf, he lives around here though",
+    "graph": "decision_02.png",
+    "label": "ham",
+    "clean_text": "nah don think goes usf lives",
+    "prior_log_odds": -2.048815627988782,
+    "log_odds": -10.961209949631588,
+    "other_weight": -2.6500629849503543,
+    "keywords": [
+      {
+        "word": "don",
+        "count": 1,
+        "llr": -2.11298081302143,
+        "weight": -2.11298081302143
+      },
+      {
+        "word": "think",
+        "count": 1,
+        "llr": -2.0876630050371405,
+        "weight": -2.0876630050371405
+      },
+      {
+        "word": "goes",
+        "count": 1,
+        "llr": -2.06168751863388,
+        "weight": -2.06168751863388
+      }
+    ],
+    "known_terms": 6
+  },
+  {
+    "source_line": 1083,
+    "actual": "ham",
+    "raw_text": "Can u get pic msgs to your phone?",
+    "graph": "decision_03.png",
+    "label": "spam",
+    "clean_text": "pic msgs phone",
+    "prior_log_odds": -2.048815627988782,
+    "log_odds": 1.5210345377127474,
+    "other_weight": 0.0,
+    "keywords": [
+      {
+        "word": "pic",
+        "count": 1,
+        "llr": 1.7990421924067146,
+        "weight": 1.7990421924067146
+      },
+      {
+        "word": "msgs",
+        "count": 1,
+        "llr": 1.442367248467983,
+        "weight": 1.442367248467983
+      },
+      {
+        "word": "phone",
+        "count": 1,
+        "llr": 0.32844072482683107,
+        "weight": 0.32844072482683107
+      }
+    ],
+    "known_terms": 3
+  },
+  {
+    "source_line": 6,
+    "actual": "spam",
+    "raw_text": "FreeMsg Hey there darling it's been 3 week's now and no word back! I'd like some fun you up for it still? Tb ok! XxX std chgs to send, £1.50 to rcv",
+    "graph": "decision_04.png",
+    "label": "ham",
+    "clean_text": "freemsg hey darling week no word like fun tb ok xxx std chgs send rcv",
+    "prior_log_odds": -2.048815627988782,
+    "log_odds": -1.8115878161922154,
+    "other_weight": -2.4506918261935793,
+    "keywords": [
+      {
+        "word": "freemsg",
+        "count": 1,
+        "llr": 3.1853365535266054,
+        "weight": 3.1853365535266054
+      },
+      {
+        "word": "ok",
+        "count": 1,
+        "llr": -3.171927845297109,
+        "weight": -3.171927845297109
+      },
+      {
+        "word": "std",
+        "count": 1,
+        "llr": 2.674510929760615,
+        "weight": 2.674510929760615
+      }
+    ],
+    "known_terms": 14
+  },
+  {
+    "source_line": 16,
+    "actual": "spam",
+    "raw_text": "XXXMobileMovieClub: To use your credit, click the WAP link in the next txt message or click here>> http://wap. xxxmobilemovieclub.com?n=QJKGIGHJJGCBL",
+    "graph": "decision_05.png",
+    "label": "spam",
+    "clean_text": "xxxmobilemovieclub use credit click wap link txt message click http wap xxxmobilemovieclub com qjkgighjjgcbl",
+    "prior_log_odds": -2.048815627988782,
+    "log_odds": 17.641392169268613,
+    "other_weight": 7.2620981779922,
+    "keywords": [
+      {
+        "word": "wap",
+        "count": 2,
+        "llr": 2.9621930022123966,
+        "weight": 5.924386004424793
+      },
+      {
+        "word": "http",
+        "count": 1,
+        "llr": 3.590801661634771,
+        "weight": 3.590801661634771
+      },
+      {
+        "word": "txt",
+        "count": 1,
+        "llr": 2.912921953205614,
+        "weight": 2.912921953205614
+      }
+    ],
+    "known_terms": 9
+  }
+]

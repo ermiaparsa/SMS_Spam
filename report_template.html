@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>پروژه هوش مصنوعی | تشخیص اسپم با بیز ساده</title>
+<style>
+  @page {
+    size: A4; margin: 17mm 17mm 18mm;
+    @bottom-right { content: "دانشگاه علامه طباطبایی | پروژهٔ هوش مصنوعی"; font: 9pt Vazir, Tahoma, sans-serif; color: #476078; direction: rtl; }
+    @bottom-left { content: counter(page) " / " counter(pages); font: 9pt 'DejaVu Sans', sans-serif; color: #476078; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #182941; font: 11.4pt/1.72 Vazir, Tahoma, 'DejaVu Sans', sans-serif; }
+  .page + .page { break-before: page; }
+  .tag { color: #086b65; font-size: 10pt; font-weight: bold; margin-bottom: 0.35em; }
+  h1, h2, h3 { margin: 0; color: #123052; line-height: 1.45; }
+  h1 { font-size: 25pt; }
+  h2 { font-size: 19pt; border-bottom: 2px solid #26918b; padding-bottom: 0.26em; margin-bottom: 0.50em; }
+  h3 { font-size: 13pt; margin-top: 0.75em; }
+  p { margin: 0.42em 0 0.66em; }
+  ol, ul { padding-right: 1.4em; margin: 0.3em 0 0.65em; }
+  li { margin-bottom: 0.21em; }
+  bdi, code, .math, .source-eng, blockquote { font-family: 'DejaVu Sans', Tahoma, sans-serif; }
+  bdi { font-size: 0.92em; }
+  code { direction: ltr; unicode-bidi: isolate; font-family: 'DejaVu Sans Mono', monospace; font-size: 9.5pt; }
+  .hero { border-top: 6px solid #23847d; background: #eef6f7; border-radius: 6px; padding: 20px 22px 17px; margin-bottom: 14px; }
+  .hero p { margin: 0.35em 0 0; color: #355978; }
+  .student { display: flex; gap: 2em; border-bottom: 1px solid #c8d8e6; padding: 0 0 0.65em; margin-bottom: 0.75em; }
+  .callout { border-right: 4px solid #278981; background: #eff7f6; border-radius: 5px; padding: 0.55em 0.8em; margin: 0.7em 0; }
+  .callout p { margin: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 10.4pt; margin: 0.62em 0; }
+  th, td { border: 1px solid #cbd8e7; padding: 0.27em 0.50em; text-align: center; }
+  thead th { background: #e6eff7; color: #193d60; }
+  tbody tr:nth-child(even) { background: #f6f8fb; }
+  th[scope=row] { text-align: right; }
+  .math { direction: ltr; text-align: left; background: #f3f6fb; color: #102c49; padding: 0.48em 0.75em; margin: 0.40em 0 0.55em; border-radius: 4px; line-height: 1.65; font-size: 10.6pt; }
+  .small { font-size: 9.75pt; color: #405872; }
+  .scores { display: flex; gap: 0.65em; margin: 0.4em 0 0.75em; }
+  .score { flex: 1; background: #edf6f5; border-top: 2px solid #278981; padding: 0.38em 0.55em; border-radius: 4px; }
+  .score strong { display: block; line-height: 1.5; font-size: 17pt; color: #0a605b; }
+  .matrix-block { display: flex; gap: 0.8em; margin-top: 0.4em; align-items: center; }
+  .matrix-block img { width: 47%; }
+  .matrix-block div { width: 53%; }
+  .matrix-block p { margin: 0.35em 0; }
+  pre { direction: ltr; font: 8.5pt/1.7 'DejaVu Sans Mono', monospace; margin: 0.35em 0; padding: 0.43em 0.70em; white-space: pre-wrap; color: #15314c; background: #eef3f9; border-radius: 4px; }
+  .graph-card { margin: 0.6em 0; border: 1px solid #d1ddeb; border-radius: 5px; padding: 0.46em 0.7em; break-inside: avoid; }
+  .graph-card figcaption { display: flex; justify-content: space-between; align-items: baseline; color: #213e62; font-size: 10.1pt; }
+  .graph-card figcaption span { font-size: 9pt; color: #4b607a; }
+  .graph-card img { width: 100%; display: block; }
+  .graph-card p { margin: 0.08em 0 0; font-size: 9.6pt; }
+  blockquote { margin: 0.22em 0; font-size: 8.5pt; background: #f1f5f9; padding: 0.27em 0.63em; border-radius: 4px; color: #30445f; }
+  .source-eng { direction: ltr; text-align: left; font-size: 9.2pt; line-height: 1.48; margin: 0.35em 0; }
+  a { color: #085a78; }
+</style>
+</head>
+<body>
+<section class="page">
+  <header class="hero">
+    <div class="tag">دانشگاه علامه طباطبایی · دانشکدهٔ کامپیوتر · درس هوش مصنوعی</div>
+    <h1>تشخیص اسپم با بیز ساده<br>و جست‌وجوی حریصانه</h1>
+    <p>گزارش پروژهٔ پایانی | از پیش‌پردازش تا توضیح تصمیم مدل</p>
+  </header>
+  <div class="student"><span>نام و نام خانوادگی: $name</span><span>شمارهٔ دانشجویی: <bdi>$student_id</bdi></span></div>
+  <h2>داده و پیش‌پردازش</h2>
+  <p>هدف این پروژه فقط تشخیص اسپم نیست؛ برای هر پیام باید بتوان دید کدام واژه‌ها امتیاز مدل را به‌سوی اسپم یا غیر اسپم برده‌اند. دادهٔ پروژه <bdi>SMS Spam Collection</bdi> از مخزن <bdi>UCI</bdi> است. این مجموعه شامل پیامک‌های انگلیسی است، نه ایمیل‌های واقعی؛ نتایج گزارش به همین مجموعه مربوط‌اند.</p>
+  <ol>
+    <li>هر سطر فایل خام به برچسب و متن تقسیم شد. برچسب‌ها <bdi>spam</bdi> (اسپم) و <bdi>ham</bdi> (غیر اسپم) هستند.</li>
+    <li>متن به حروف کوچک تبدیل شد و فقط دنباله‌های دست‌کم دو حرف انگلیسی وارد توکن‌سازی شدند. در نتیجه، نشانه‌های نگارشی و ارقام ویژگی مستقل نیستند. واژه‌های پرتکرار عمومی از فهرست <bdi>scikit-learn</bdi> حذف شدند؛ چند واژهٔ نفی مانند <bdi>not</bdi> و <bdi>no</bdi> حفظ شدند.</li>
+    <li>ردیف‌های بدون متنِ پاک‌شده حذف شدند. اگر متن یکسان با دو برچسب متضاد به دست می‌آمد، همهٔ آن ردیف‌ها حذف می‌شدند؛ در این اجرا موردی یافت نشد. سپس از متن‌های تکراری تنها یک نسخه باقی ماند تا متن یکسان در آموزش و آزمون تکرار نشود.</li>
+  </ol>
+  <table>
+    <thead><tr><th>مرحله</th><th>کل پیام‌ها</th><th>غیر اسپم</th><th>اسپم</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">فایل خام</th><td>$raw_rows</td><td>$raw_ham</td><td>$raw_spam</td></tr>
+      <tr><th scope="row">دادهٔ تمیز</th><td>$clean_rows</td><td>$clean_ham</td><td>$clean_spam</td></tr>
+      <tr><th scope="row">آموزش (۷۰٪)</th><td>$n_train</td><td>$train_ham</td><td>$train_spam</td></tr>
+      <tr><th scope="row">آزمون (۳۰٪)</th><td>$n_test</td><td>$test_ham</td><td>$test_spam</td></tr>
+    </tbody>
+  </table>
+  <p class="small">حذفیات: $empty_removed پیام بدون متنِ پاک‌شده، $conflicting_rows_removed ردیف با برچسب متضاد و $duplicate_rows_removed ردیف تکراری. دیتافریم نهایی در <bdi>results/cleaned.csv</bdi> با ستون‌های <bdi>text</bdi> و <bdi>label</bdi> ذخیره شده است.</p>
+  <div class="callout"><p><strong>تفکیک داده:</strong> تقسیم طبقه‌بندی‌شده با بذر ۴۲ نسبت تقریبی کلاس‌ها را حفظ می‌کند. واژگان و احتمال‌های مدل تنها از بخش آموزش به دست می‌آیند. اندازهٔ واژگان آموزش $vocabulary است.</p></div>
+</section>
+
+<section class="page">
+  <div class="tag">روش | دسته‌بندی و توضیح پیش‌بینی</div>
+  <h2>بیز ساده و جست‌وجوی کلمات کلیدی</h2>
+  <h3>۱. مدل احتمالی</h3>
+  <p>از <bdi>Multinomial Naive Bayes</bdi> روی بردار تعداد تکرار واژه‌ها استفاده شد. در نمایش شبکهٔ بیزی، کلاس پیام والدِ رخدادهای واژه‌ای است. فرض ساده‌کننده این است که رخدادهای واژه‌ها <strong>به‌شرط معلوم بودن کلاس</strong> مستقل‌اند؛ بنابراین ترتیب جمله و وابستگی میان واژه‌ها مستقیماً مدل نمی‌شوند.</p>
+  <div class="math">
+    P(c | d) = P(d | c) P(c) / P(d)<br>
+    P(d | c) ∝ ∏<sub>w∈V</sub> P(w | c)<sup>x<sub>w</sub></sup> &nbsp; (factor independent of c)<br>
+    P(c) = M<sub>c</sub> / M &nbsp; ; &nbsp; P(w | c) = (N<sub>w,c</sub> + α) / (N<sub>c</sub> + α |V|), &nbsp; α = 1
+  </div>
+  <p><bdi>x<sub>w</sub></bdi> تعداد تکرار واژه در پیام، <bdi>M<sub>c</sub></bdi> تعداد پیام‌های آموزشی کلاس، <bdi>M</bdi> کل پیام‌های آموزشی، <bdi>N<sub>w,c</sub></bdi> تعداد رخدادهای آموزشی واژه در کلاس، <bdi>N<sub>c</sub></bdi> کل رخدادهای واژه در آن کلاس و <bdi>V</bdi> واژگان آموزش است. هموارسازی لاپلاس (<bdi>α = 1</bdi>) نمی‌گذارد احتمال واژه‌ای از واژگان مدل که در یک کلاس دیده نشده، صفر شود.</p>
+  <h3>۲. سهم هر واژه در تصمیم</h3>
+  <div class="math">
+    LLR(w) = log(P(w | spam) / P(w | ham)) &nbsp; ; &nbsp; a(w) = x<sub>w</sub> × LLR(w)<br>
+    Δ(d) = log(P(spam) / P(ham)) + ∑<sub>w∈V</sub> a(w)
+  </div>
+  <p><bdi>Δ</bdi> نسبت شانس پسین در مقیاس لگاریتمی است: اگر مثبت باشد پیش‌بینی اسپم است؛ اگر منفی باشد پیش‌بینی غیر اسپم است. در تساوی مدل <bdi>ham</bdi> را انتخاب می‌کند. علامت <bdi>a(w)</bdi> جهت اثر واژه را مشخص می‌کند و قدرمطلق آن شدت اثر را. واژهٔ خارج از واژگان مدل در امتیاز سهمی ندارد.</p>
+  <h3>۳. صورت‌بندی جست‌وجوی حریصانه</h3>
+  <ul>
+    <li><strong>حالت آغاز:</strong> کل پیام ثابت است و مجموعهٔ واژه‌های انتخاب‌شده <bdi>S</bdi> تهی است. نامزدها واژه‌های متمایز و شناخته‌شدهٔ همین پیام با وزن غیرصفرند.</li>
+    <li><strong>گذار:</strong> در هر مرحله، واژهٔ انتخاب‌نشده با بزرگ‌ترین <bdi>|a(w)|</bdi> از صف اولویت بیرون می‌آید و به <bdi>S</bdi> اضافه می‌شود. در تساوی، ترتیب الفبایی ملاک است.</li>
+    <li><strong>هدف:</strong> پس از انتخاب <bdi>K</bdi> واژه (پیش‌فرض ۳)، یا تمام شدن نامزدها، مجموع <bdi>∑<sub>w∈S</sub>|a(w)|</bdi> بیشینه است. چون وزن‌ها ثابت و جمع‌پذیرند، اگر عضوی با وزن کمتر جای عضو انتخاب‌نشدهٔ قوی‌تری را بگیرد، تعویضشان امتیاز را بهتر می‌کند.</li>
+  </ul>
+  <div class="callout"><p>جست‌وجو <strong>پیش‌بینی را تغییر نمی‌دهد</strong>؛ فقط پراثرترین اجزای آن را نشان می‌دهد. تصمیم واقعی با احتمال پیشین و همهٔ واژه‌های شناخته‌شده گرفته می‌شود.</p></div>
+</section>
+
+<section class="page">
+  <div class="tag">ارزیابی | مجموعهٔ آزمون دست‌نخورده برای آموزش</div>
+  <h2>نتایج آزمون و اجرای دمو</h2>
+  <div class="scores">
+    <div class="score">صحت کلی (Accuracy)<strong>$accuracy</strong></div>
+    <div class="score">امتیاز F1 کلاس اسپم<strong>$spam_f1</strong></div>
+    <div class="score">میانگین F1 دو کلاس (Macro)<strong>$macro_f1</strong></div>
+  </div>
+  <table>
+    <thead><tr><th>کلاس</th><th>Precision</th><th>Recall</th><th>F1</th><th>تعداد واقعی در آزمون</th></tr></thead>
+    <tbody>$metric_rows</tbody>
+  </table>
+  <div class="matrix-block">
+    <img src="results/confusion_matrix.png" alt="Confusion matrix, rows true and columns predicted">
+    <div>
+      <h3>خواندن ماتریس درهم‌ریختگی</h3>
+      <p>سطرها برچسب واقعی و ستون‌ها پیش‌بینی مدل‌اند. از $test_spam اسپم واقعی، $true_positive مورد تشخیص داده شد و $false_negative مورد از دست رفت. همچنین $false_positive پیام عادی به اشتباه اسپم اعلام شد.</p>
+      <p>پیش‌بینی همیشگی کلاس اکثریت (<bdi>ham</bdi>) صحت $baseline دارد، ولی هیچ اسپمی را شناسایی نمی‌کند. بنابراین صحت کلی به‌تنهایی کافی نیست؛ بازیابی کلاس اسپم در این اجرا $spam_recall است.</p>
+    </div>
+  </div>
+  <div class="math">
+    Accuracy = (TP + TN) / (TP + TN + FP + FN)<br>
+    Precision = TP / (TP + FP) &nbsp; ; &nbsp; Recall = TP / (TP + FN)<br>
+    F1 = 2 × Precision × Recall / (Precision + Recall)
+  </div>
+  <p class="small">در محاسبهٔ معیارهای هر سطر جدول، همان کلاس به‌عنوان کلاس مثبت در نظر گرفته شده است.</p>
+  <h3>دموی ورود متن</h3>
+  <p>اسکریپت در حالت تعاملی پیام انگلیسی می‌گیرد و کلاس پیش‌بینی‌شده و واژه‌های مؤثر را نمایش می‌دهد. نمونهٔ تک‌پیام:</p>
+  <pre>python spam_project.py --interactive
+python spam_project.py --message "Congratulations! Claim your free prize now"</pre>
+  <p>خروجی مثال: <strong>اسپم</strong>؛ <bdi>claim (+4.872)</bdi>، <bdi>prize (+4.667)</bdi> و <bdi>congratulations (+2.962)</bdi>. وزن مثبت به سود اسپم است. برای خروج از حالت تعاملی، <code>:q</code> را وارد کنید.</p>
+</section>
+
+<section class="page">
+  <div class="tag">توضیح بصری | نمونه‌های آزمون ۱ تا ۳</div>
+  <h2>گراف‌های مسیر تصمیم</h2>
+  <p>گراف از چپ به راست خوانده می‌شود. گره اول امتیاز پیشین کلاس‌ها (<bdi>message prior</bdi>) را دارد. گره‌های بعدی به ترتیب انتخاب حریصانه، سهم هر واژه و مجموع موقت (<bdi>sum</bdi>) را نشان می‌دهند. گره <bdi>other words</bdi> سهم همهٔ واژه‌های باقی‌مانده را اضافه می‌کند. یال پیوسته به برچسب انتخاب‌شده و یال خط‌چین به کلاس انتخاب‌نشده می‌رسد.</p>
+  $graphs_1
+  <p class="small">نمونه‌ها از آزمون انتخاب شده‌اند تا چند حالت درست و نادرست دیده شود؛ این پنج پیام به‌تنهایی معیار عملکرد نیستند. متن کامل و وزن‌های بدون گرد کردن در <bdi>results/examples.json</bdi> آمده‌اند.</p>
+</section>
+
+<section class="page">
+  <div class="tag">توضیح بصری | نمونه‌های آزمون ۴ و ۵</div>
+  <h2>ادامهٔ گراف‌ها و محدودیت‌ها</h2>
+  $graphs_2
+  <h3>محدودیت‌ها و پیشنهاد برای ادامه</h3>
+  <p>مدل شمارشی ترتیب واژه‌ها را نمی‌بیند، توکن‌سازی فعلی بخشی از نشانه‌ها مانند ارقام را کنار می‌گذارد و حذف تکرار، پیام‌های بسیار شبیه اما نابرابر را پوشش نمی‌دهد. ارزیابی روی یک تقسیم از پیامک‌های انگلیسی انجام شده است. برای استفاده روی ایمیل واقعی، گردآوری ایمیل برچسب‌دار، تفکیک زمانی یا گروهی پیام‌های مشابه، و مقایسه با ویژگی‌های عبارتی یا نویسه‌ای پیشنهاد می‌شود.</p>
+  <h3>منابع</h3>
+  <p class="source-eng">1. Almeida, T., &amp; Hidalgo, J. (2012). <em>SMS Spam Collection</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5CC84">doi:10.24432/C5CC84</a>.</p>
+  <p class="source-eng">2. Almeida, T. A., Gómez Hidalgo, J. M., &amp; Yamakami, A. (2011). <em>Contributions to the study of SMS spam filtering: new collection and results</em>. ACM DocEng.</p>
+  <p class="source-eng">3. scikit-learn 1.5 User Guide. <a href="https://scikit-learn.org/1.5/modules/naive_bayes.html#multinomial-naive-bayes">Multinomial Naive Bayes</a>.</p>
+</section>
+</body>
+</html>
